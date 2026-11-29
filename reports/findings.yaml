@@ -33,21 +33,21 @@ tracking:
   experiment_name: mp209-pickup-eta
   best_run_id: 1292da9beeeb493386ab57564bd83e59
   registered_model_name: mp209-pickup-eta
-  champion_version: 1
+  champion_version: 2
 monitoring:
   psi:
-    drivers_nearby: null
-    distance_to_driver_km: null
-    hour: null
-    rain_mm: null
-    surge: null
-    road_closures: null
-  most_drifted_feature: null
+    drivers_nearby: 0.094951003032213
+    distance_to_driver_km: 5.927819022897528
+    hour: 0.04162182562112815
+    rain_mm: 0.01097125592239653
+    surge: 0.07218136624711718
+    road_closures: 0.029576040479596104
+  most_drifted_feature: distance_to_driver_km
   mae_by_group:
-    Airport: null
-    Old City: null
-    Tech Park: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Airport: 9.271470148549517
+    Old City: 2.0879597658730367
+    Tech Park: 2.3078552343676777
+  worst_served_group: Airport
+  mae_v1_on_check: 5.662397206313627
+  mae_v2_on_check: 3.588192333347772
+  decision: promote

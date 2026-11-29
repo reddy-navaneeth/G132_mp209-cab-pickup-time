@@ -64,3 +64,26 @@ docker run --rm -p 8000:8000 mp209-api:1.0
 
 The Kubernetes manifests are in `k8s/`. The cluster must have access to the
 `mp209-api:1.0` image for the Deployment to start.
+
+## Monitor, retrain, and predict the holdout
+
+From the project root, with v1 registered and the three input CSVs in
+`data/raw/`, run:
+
+```sh
+python -m src.mp209.stage4
+```
+
+The script uses ten equal-width PSI bins from the cleaned training range.
+The end bins include values outside that range. It floors empty bin shares
+before taking logarithms. The script also measures v1's MAE per zone across
+all of `later.csv`.
+
+The first 70% of later records by date are added to the cleaned training data
+and used to refit the v1 pipeline as v2. Both versions are scored on the same
+remaining 30%. V2 is registered in MLflow and becomes champion only if its MAE
+is at least 12% lower than v1's. The holdout is scored with the champion.
+
+Results go to `reports/findings.yaml` and
+`predictions/holdout_predictions.csv`. The script also updates the service
+model in `models/model.joblib` to match the MLflow `champion` alias.
