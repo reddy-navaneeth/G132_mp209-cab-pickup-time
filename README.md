@@ -42,3 +42,25 @@ Run the MLflow UI from the repository root.
 ```sh
 python -m mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 ```
+
+## Run the prediction API
+
+Start the service from the repository root with the model exported in Stage 2.
+The API documentation is available at `http://127.0.0.1:8000/docs`.
+
+```sh
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log
+```
+
+`GET /health` reports service health. `POST /predict` returns `prediction`
+in minutes and writes one JSON prediction log to stdout.
+
+Build and run the same service in Docker.
+
+```sh
+docker build -t mp209-api:1.0 .
+docker run --rm -p 8000:8000 mp209-api:1.0
+```
+
+The Kubernetes manifests are in `k8s/`. The cluster must have access to the
+`mp209-api:1.0` image for the Deployment to start.
